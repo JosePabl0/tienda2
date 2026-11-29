@@ -4,8 +4,8 @@ import com.tienda.tienda.domain.Producto;
 import com.tienda.tienda.service.*;
 import jakarta.validation.Valid;
 import java.util.Locale;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.MessageSource;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
@@ -15,15 +15,21 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-@Slf4j
 @Controller
-@RequiredArgsConstructor
 @RequestMapping("/producto")
 public class ProductoController {
+
+    private static final Logger log = LoggerFactory.getLogger(ProductoController.class);
 
     private final ProductoService productoService;
     private final CategoriaService categoriaService;
     private final MessageSource messageSource;
+
+    public ProductoController(ProductoService productoService, CategoriaService categoriaService, MessageSource messageSource) {
+        this.productoService = productoService;
+        this.categoriaService = categoriaService;
+        this.messageSource = messageSource;
+    }
 
     @GetMapping("/listado")
     public String listado(Model model) {
@@ -50,7 +56,7 @@ public class ProductoController {
             } catch (DataIntegrityViolationException e) {
                 titulo = "error";
                 mensaje = "producto.error05";
-                log.error(""+e);
+                log.error("" + e);
             }
         }
         redirectAttributes.addFlashAttribute(titulo, messageSource.getMessage(mensaje, null, Locale.getDefault()));

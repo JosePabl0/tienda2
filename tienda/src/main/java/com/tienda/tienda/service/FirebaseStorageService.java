@@ -8,13 +8,11 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.util.concurrent.TimeUnit;
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 @Service
-@RequiredArgsConstructor
 public class FirebaseStorageService {
 
     @Value("${firebase.bucket.name}")
@@ -23,6 +21,10 @@ public class FirebaseStorageService {
     private String storagePath;
     // Aquí se manejaría la inyección del cliente de Storage como un bean
     private final Storage storage;
+
+    public FirebaseStorageService(Storage storage) {
+        this.storage = storage;
+    }
 
     //Sube un archivo de imagen al almacenamiento de Firebase.
     public String uploadImage(MultipartFile localFile, String folder, Integer id) throws IOException {
